@@ -54,8 +54,8 @@
             <div class="card">
                 <h3>队伍怎么分</h3>
                 <p>
-                    一个 party（2–8 人）在对局开始前拆成两队，两边人数必须一样。
-                    队长负责分边和给每个人分配职业：Diamond、Bard、Archer、Rogue。
+                    一个 party 在对局开始前拆成两边：人数不必完全一样，但两边都得有人。
+                    队长在分人界面里安排谁上、谁观战，再给每个人点职业。
                 </p>
             </div>
             <div class="card">
@@ -75,8 +75,8 @@
             <div class="card">
                 <h3>职业限制</h3>
                 <p>
-                    每队最多 <strong>1 个 Bard</strong>；弓手最多 3 个有标记效果（第 4 个开始标记不生效）。
-                    Diamond 和 Rogue 不限。
+                    同一个队伍里 <strong>Bard / Archer / Rogue 各只能带 1 个</strong>，其余都是 Diamond。
+                    有人在分人界面里已经选了，Shift+左键就轮不到第二个。
                 </p>
             </div>
         </div>
@@ -136,93 +136,47 @@
     <section class="block">
         <h2>How to play</h2>
         <p class="h2-note">
-            从主城进去的路
-            <small>热键栏就是全部入口，不用记指令也能玩。</small>
+            进 HCT 只有两条路，都在 party 里
+            <small>一条是自己人拆两边打，一条是跟另一个 party 打。</small>
         </p>
 
-        <div class="table-wrap">
-            <table>
-                <thead>
-                <tr>
-                    <th>热键栏</th>
-                    <th>打开什么</th>
-                    <th>怎么用</th>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td><strong>火把</strong> Create Party</td>
-                    <td>建队</td>
-                    <td>开了队就能拉人，队友热键栏会换成 party 版，队长点 HCT 进正式对局。</td>
-                </tr>
-                <tr>
-                    <td><strong>曲奇</strong> More Options</td>
-                    <td>Settings / 排行榜 / 战绩 / 观战</td>
-                    <td><code>/settings</code> 里的 <strong>HCT Duel Class</strong> 选你单人时用的职业。</td>
-                </tr>
-                <tr>
-                    <td><strong>书与笔</strong> Edit Kits</td>
-                    <td>kit 编辑器</td>
-                    <td>调自己的 kit；HCT 那一格进去是四个职业的 kit 编辑器。</td>
-                </tr>
-                <tr>
-                    <td><strong>铁剑</strong> Super Queue</td>
-                    <td>Unranked 队列（1v1）</td>
-                    <td>点开选 kit，第一页最后一个格子就是 <strong>HCT</strong>；这是单人 1v1 排队用的，人够自动开。</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="crossline">✚ ✦ ✚</div>
-
-        <h2 style="margin-top:0">正式 HCT：组队打</h2>
-        <p class="h2-note" style="margin-bottom:16px">
-            这才是真正的 HCT
-            <small>分边、选职业、按 HCT 规则打完一整局。</small>
+        <p class="h2-note" style="margin-bottom:14px">
+            第 0 步：先有队伍
+            <small>HCT 不能一个人开。</small>
         </p>
         <ol class="steps">
-            <li><code>/party create</code>（或者点火把）建队，然后 <code>/party invite &lt;玩家&gt;</code> 拉人，人数 2–8。</li>
-            <li>队长输入 <code>/party hct</code>：普通 HCT，赢了记 HCT 胜场。</li>
-            <li>想要 elo 就用 <code>/party hct ranked</code>：Ranked HCT，会计入 Ranked HCT 排行榜。</li>
-            <li>在拆队菜单里把人分成两队（两边人数必须一样），再给每个人点职业。</li>
-            <li>两队都 <code>/ready</code>，比赛开始。每队只能有一个 Bard，别忘了留人卡点。</li>
+            <li>主城点<strong>火把</strong>（Create Party），或者直接 <code>/party create</code>。</li>
+            <li><code>/party invite &lt;玩家&gt;</code> 拉人。队里谁想改装备，就点 party 热键栏里的<strong>书</strong>（Kit Editor）。</li>
         </ol>
 
         <p class="h2-note" style="margin-top:34px">
-            想先练手
-            <small>打不过真人的时候先找 bot。</small>
+            路线一：Custom Split（自己分队）
+            <small>最常走的一条：一队人自己拆成两边。</small>
         </p>
         <ol class="steps">
-            <li>点<strong>铁剑</strong>打开 Super 面板，用上面的<strong>金剑</strong>进 bot 界面。</li>
-            <li>选难度（Gold / Diamond / Immortal / Radiant）和职业，开一局 HCT 练走位和背刺。</li>
+            <li>队伍起来后，热键栏第 4 格是<strong>金剑 Party Events</strong>，右键打开。</li>
+            <li>点菜单正中的<strong>下界之星 Custom Split</strong>，进入分人界面。</li>
+            <li>点队员的头像换边：<strong>左键</strong> 在 Team 1（蓝）→ 观战（白）→ Team 2（红）之间轮换，<strong>右键</strong>反向。</li>
+            <li><strong>Shift + 左键</strong>点头像，切换这个人的职业（Diamond / Bard / Archer / Rogue）。</li>
+            <li>点右上角的<strong>青柠色黏土块 Start the fight</strong>，在弹出来的 kit 菜单里点 <strong>HCT</strong> —— 开打。</li>
         </ol>
 
         <p class="h2-note" style="margin-top:34px">
-            1v1：直接找人单挑
-            <small>不用组队，指定对手就行。</small>
+            路线二：Party Duel（跟另一个 party 打）
+            <small>对面是另一支真人队伍。</small>
         </p>
         <ol class="steps">
-            <li>输入 <code>/duel &lt;玩家名&gt;</code>（也可以 <code>/d</code>、<code>/1v1</code>）。</li>
-            <li>在 kit 菜单里选 <strong>HCT</strong>，再在 HCT 选图菜单里挑一张图（按主世界 / 下界 / 末地分三排）。</li>
-            <li>对面 <code>/accept</code> 之后开打。</li>
-        </ol>
-
-        <p class="h2-note" style="margin-top:34px">
-            最后：单人 1v1 排队（铁剑）
-            <small>不想约人、也不想组队的时候，进队列等人配一个对手。</small>
-        </p>
-        <ol class="steps">
-            <li>主城点<strong>铁剑</strong>（Super Queue）打开 unranked 选 kit 界面。</li>
-            <li>翻到第一页最后一个格子，点 <strong>HCT</strong>，进入 HCT 的 1v1 队列。</li>
-            <li>人够了自动开打：你的职业来自 <code>/settings</code> → <strong>HCT Duel Class</strong>（默认 Diamond）。</li>
+            <li>队长输入 <code>/party duel &lt;对方玩家名&gt;</code>（<code>/p duel</code> 也行）。</li>
+            <li>菜单里点 <strong>HCT</strong>（铁剑），进入分人界面。</li>
+            <li>对面的人固定在 Team 2（红），你只要安排自己这边谁上、谁观战。</li>
+            <li>同样是 <strong>Start the fight</strong> → 在 kit 菜单里点 <strong>HCT</strong>。赢了记 HCT 胜场。</li>
         </ol>
 
         <div class="note violet" style="margin-top:18px">
             <span class="mark">✚</span>
             <span>
-                管理员或裁判也可以直接开局：<code>/hct create &lt;地图|-&gt; &lt;玩家1,玩家2,...&gt;</code>，
-                被点的人 <code>/hct</code> 进房间、队长 <code>/ready</code>。<code>-</code> 表示随便挑一张图。
+                两边都得有人（Team 1 / Team 2 各至少 1 个）：自己分队最多 8 个人，跟另一个 party 打时两边合计最多 16 个。
+                职业方面 Bard / Archer / Rogue 每边各 1 个，其余拿 Diamond。
             </span>
         </div>
     </section>
