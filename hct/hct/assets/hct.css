@@ -1,0 +1,642 @@
+/* ==========================================================================
+   KAJUS.CC / HCT — 紫白配色的小站
+   共用样式：主页、四个职业页、KOTH 规则页都用这一份。
+   ========================================================================== */
+
+:root {
+    --ink: #241a33;
+    --ink-soft: #5a4b74;
+    --ink-faint: #8d7fa6;
+
+    --violet: #8b5cf6;
+    --violet-deep: #6d3fd6;
+    --violet-soft: #b79cf0;
+    --violet-wash: #f2ecff;
+
+    --pink: #e879c9;
+    --pink-wash: #fdeef8;
+    --gold: #f0b429;
+
+    --paper: #fbf9ff;
+    --card: #ffffff;
+    --line: #e9e1f8;
+
+    --shadow: 0 10px 30px rgba(109, 63, 214, 0.10);
+    --shadow-tight: 0 4px 14px rgba(109, 63, 214, 0.10);
+
+    --radius: 18px;
+    --radius-sm: 12px;
+
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(1100px 620px at 12% -10%, #f4ecff 0%, transparent 62%),
+        radial-gradient(900px 520px at 92% 4%, #fdeef8 0%, transparent 58%),
+        var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* 背景里的小十字：很低调的一层装饰 ------------------------------------- */
+body::before {
+    content: "✚  ✚  ✚  ✚  ✚  ✚  ✚  ✚  ✚  ✚  ✚  ✚";
+    position: fixed;
+    top: -6px;
+    left: 0;
+    right: 0;
+    font-size: 18px;
+    letter-spacing: 46px;
+    color: rgba(139, 92, 246, 0.10);
+    text-align: center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 46px 22px 90px;
+}
+
+/* 顶部导航 ------------------------------------------------------------- */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    text-decoration: none;
+}
+
+.brand .cross {
+    color: var(--pink);
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    font-size: 13px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+
+.topbar nav a:hover {
+    background: var(--violet-wash);
+    color: var(--violet-deep);
+}
+
+.topbar nav a[aria-current="page"] {
+    background: #fff;
+    color: var(--violet-deep);
+    box-shadow: var(--shadow-tight);
+}
+
+/* 封面 ----------------------------------------------------------------- */
+.hero {
+    text-align: center;
+    padding: 18px 0 8px;
+}
+
+.kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--violet);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    box-shadow: var(--shadow-tight);
+}
+
+.hero h1 {
+    font-size: clamp(34px, 6vw, 54px);
+    line-height: 1.16;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 18px 0 12px;
+}
+
+.hero h1 em {
+    font-style: normal;
+    background: linear-gradient(100deg, var(--violet) 0%, var(--pink) 62%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero .lede {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 620px;
+    margin: 0 auto;
+}
+
+/* 标题下面的按钮：跳去四个职业 / KOTH -------------------------------- */
+.jump {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 8px;
+}
+
+.jump a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 10px 18px;
+    box-shadow: var(--shadow-tight);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.jump a:hover {
+    transform: translateY(-2px);
+    border-color: var(--violet-soft);
+    box-shadow: 0 10px 22px rgba(139, 92, 246, 0.18);
+}
+
+.jump a .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--violet);
+}
+
+.jump a.is-koth .dot {
+    background: var(--gold);
+}
+
+.jump a[data-class="diamond"] .dot { background: #69c8d8; }
+.jump a[data-class="bard"]    .dot { background: var(--gold); }
+.jump a[data-class="archer"]  .dot { background: #7fc98a; }
+.jump a[data-class="rogue"]   .dot { background: var(--pink); }
+
+/* 小十字分隔线 --------------------------------------------------------- */
+.crossline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    justify-content: center;
+    margin: 46px 0;
+    color: var(--violet-soft);
+    font-size: 15px;
+    user-select: none;
+}
+
+.crossline::before,
+.crossline::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--line), transparent);
+}
+
+/* 区块 ----------------------------------------------------------------- */
+section.block {
+    margin: 54px 0;
+}
+
+.block > h2 {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 8px;
+}
+
+.block > .h2-note {
+    font-size: 22px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin-bottom: 18px;
+}
+
+.block > .h2-note small {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--ink-faint);
+    letter-spacing: 0;
+    margin-top: 4px;
+}
+
+/* 卡片 ----------------------------------------------------------------- */
+.grid {
+    display: grid;
+    gap: 16px;
+}
+
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 900px) {
+    .grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+    .grid.two,
+    .grid.four { grid-template-columns: minmax(0, 1fr); }
+}
+
+.card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 22px 22px 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.card::after {
+    content: "✚";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 13px;
+    color: rgba(139, 92, 246, 0.22);
+}
+
+.card h3 {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.card h3 .tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+}
+
+.card p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+}
+
+.card .role {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--violet-deep);
+    margin-bottom: 10px;
+}
+
+.card a.more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--violet-deep);
+    text-decoration: none;
+}
+
+.card a.more:hover {
+    color: var(--pink);
+}
+
+/* 职业色条 */
+.card[data-class] { border-top: 3px solid var(--violet-soft); }
+.card[data-class="diamond"] { border-top-color: #69c8d8; }
+.card[data-class="bard"]    { border-top-color: var(--gold); }
+.card[data-class="archer"]  { border-top-color: #7fc98a; }
+.card[data-class="rogue"]   { border-top-color: var(--pink); }
+
+/* 步骤 ----------------------------------------------------------------- */
+.steps {
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 12px;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px 16px 56px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    box-shadow: var(--shadow-tight);
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 16px;
+    top: 15px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--violet-wash);
+    color: var(--violet-deep);
+    font-size: 13px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+.steps li strong { color: var(--ink); }
+
+/* 行内代码 / 按键 ------------------------------------------------------ */
+code {
+    font-family: var(--mono);
+    font-size: 0.92em;
+    background: var(--violet-wash);
+    color: var(--violet-deep);
+    border-radius: 6px;
+    padding: 1px 6px;
+    white-space: nowrap;
+}
+
+kbd {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-bottom-width: 2px;
+    border-radius: 7px;
+    padding: 1px 7px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+}
+
+/* 表格 ----------------------------------------------------------------- */
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    box-shadow: var(--shadow-tight);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+}
+
+th {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--violet);
+    background: #faf7ff;
+    white-space: nowrap;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td strong { color: var(--ink); }
+
+/* 提示块 --------------------------------------------------------------- */
+.note {
+    display: flex;
+    gap: 12px;
+    background: var(--pink-wash);
+    border: 1px solid #f6d9ee;
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #7a4166;
+}
+
+.note .mark {
+    color: var(--pink);
+    font-weight: 700;
+}
+
+.note.violet {
+    background: var(--violet-wash);
+    border-color: #e2d6ff;
+    color: #4b3a6e;
+}
+
+.note.violet .mark { color: var(--violet); }
+
+/* 时间轴（KOTH 三阶段）------------------------------------------------ */
+.timeline {
+    display: grid;
+    gap: 14px;
+}
+
+.phase {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--violet);
+    border-radius: var(--radius-sm);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-tight);
+}
+
+.phase[data-phase="1"] { border-left-color: var(--violet-soft); }
+.phase[data-phase="2"] { border-left-color: var(--pink); }
+.phase[data-phase="3"] { border-left-color: var(--gold); }
+
+.phase .n {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+}
+
+.phase .n b {
+    display: block;
+    font-family: var(--sans);
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: var(--violet-deep);
+    line-height: 1.2;
+}
+
+.phase h3 {
+    font-size: 16.5px;
+    margin-bottom: 6px;
+}
+
+.phase p {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+}
+
+.phase ul {
+    margin: 8px 0 0 18px;
+    font-size: 14px;
+    color: var(--ink-soft);
+}
+
+.phase ul li { margin-bottom: 4px; }
+
+/* 计分板小样 ----------------------------------------------------------- */
+.board {
+    font-family: var(--mono);
+    font-size: 13px;
+    background: #1d1526;
+    color: #efe6ff;
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+    line-height: 2;
+    overflow-x: auto;
+}
+
+.board .dim { color: #9b8ab5; }
+.board .pink { color: #f0a8e0; }
+.board .gold { color: #f5c451; }
+.board .red { color: #ff8a8a; }
+.board .aqua { color: #8fe3ff; }
+.board .white { color: #ffffff; }
+
+/* 页脚导航 ------------------------------------------------------------- */
+.pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+    padding-top: 26px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.pager a {
+    color: var(--violet-deep);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pager a:hover { color: var(--pink); }
+
+footer.site {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-faint);
+}
+
+footer.site .cross {
+    color: var(--violet-soft);
+    letter-spacing: 10px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* 职业页顶部色带 ------------------------------------------------------- */
+.class-hero {
+    text-align: center;
+    padding: 10px 0 4px;
+}
+
+.class-hero .sigil {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 20px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+}
+
+.class-hero h1 {
+    font-size: clamp(30px, 5vw, 42px);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.class-hero .sub {
+    color: var(--ink-soft);
+    margin-top: 8px;
+    font-size: 16px;
+}
+
+@media (max-width: 640px) {
+    body::before { letter-spacing: 26px; font-size: 14px; }
+    .wrap { padding: 30px 16px 70px; }
+    .phase { grid-template-columns: 1fr; gap: 8px; }
+    .steps li { padding-left: 50px; }
+}
