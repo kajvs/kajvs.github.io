@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地图与坐标 — Kajus.cc HCT</title>
+    <meta name="description" content="Kajus.cc HCT 的地图坐标：每张图的红队出生点、蓝队出生点、KOTH 点。">
+    <link rel="stylesheet" href="../hct/assets/hct.css">
+</head>
+<body>
+<div class="wrap">
+
+    <div class="topbar">
+        <a class="brand" href="../"><span class="cross">✚</span> Kajus.cc</a>
+        <nav>
+            <a href="../hct/">HCT</a>
+            <a href="../hct/diamond/">Diamond</a>
+            <a href="../hct/bard/">Bard</a>
+            <a href="../hct/archer/">Archer</a>
+            <a href="../hct/rogue/">Rogue</a>
+            <a href="../hct/koth/">KOTH</a>
+            <a href="./" aria-current="page">地图</a>
+        </nav>
+    </div>
+
+    <header class="hero">
+        <span class="kicker">✚ Maps · hctworld</span>
+        <h1>地图与坐标</h1>
+        <p class="lede">
+            每张 HCT 地图都有两个队伍出生点和一个点。坐标全部是方块坐标，世界都是 <code>hctworld</code>。
+        </p>
+    </header>
+
+    <div class="crossline">✚ ✦ ✚</div>
+
+    <section class="block">
+        <h2>Spawns &amp; point</h2>
+        <p class="h2-note">
+            当前在用的图
+            <small>红队 / 蓝队是出生点，最后一列是 KOTH 点（也就是这张图的 spectator spawn）。</small>
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>地图</th>
+                    <th>红队出生点</th>
+                    <th>蓝队出生点</th>
+                    <th>KOTH 点</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr><td><strong>mmc2026_fix</strong></td><td><code>8189 61 1412</code></td><td><code>8181 65 1237</code></td><td><code>8182 62 1292</code></td></tr>
+                <tr><td><strong>spiral2026_fix</strong></td><td><code>13493 89 1116</code></td><td><code>13693 89 1116</code></td><td><code>13593 89 1116</code></td></tr>
+                <tr><td><strong>YandereSim_fix</strong></td><td><code>17485 87 1136</code></td><td><code>17491 109 1344</code></td><td><code>17489 85 1410</code></td></tr>
+                <tr><td><strong>lunar2019</strong></td><td><code>6709 105 1071</code></td><td><code>6705 105 1140</code></td><td><code>6724 105 1108</code></td></tr>
+                <tr><td><strong>dust2</strong></td><td><code>1078 91 1033</code></td><td><code>1060 97 1097</code></td><td><code>1044 96 1028</code></td></tr>
+                <tr><td><strong>goth</strong></td><td><code>5275 63 1242</code></td><td><code>5337 67 1229</code></td><td><code>5381 97 1157</code></td></tr>
+                <tr><td><strong>pvplounge2017</strong></td><td><code>10989 75 1330</code></td><td><code>10985 82 1232</code></td><td><code>10986 76 1281</code></td></tr>
+                <tr><td><strong>starcount</strong></td><td><code>15010 127 1076</code></td><td><code>15010 127 1170</code></td><td><code>14897 127 1123</code></td></tr>
+                <tr><td><strong>nemit</strong></td><td><code>9618 113 1013</code></td><td><code>9618 113 1655</code></td><td><code>9618 116 1335</code></td></tr>
+                <tr><td><strong>road_hell</strong></td><td><code>12340 92 1016</code></td><td><code>12340 92 1339</code></td><td><code>12372 121 1079</code></td></tr>
+                <tr><td><strong>tiny</strong></td><td><code>16182 91 1012</code></td><td><code>16181 91 1411</code></td><td><code>16167 114 1152</code></td></tr>
+                <tr><td><strong>end_clay</strong></td><td><code>2429 83 1504</code></td><td><code>2387 84 1114</code></td><td><code>2520 83 1228</code></td></tr>
+                <tr><td><strong>endblue</strong></td><td><code>3797 160 1291</code></td><td><code>3797 162 1104</code></td><td><code>4008 161 1252</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note violet" style="margin-top:16px">
+            <span class="mark">✚</span>
+            <span>
+                出生点是服务器记录的落点，实际生成时会再往下落到第一块实心方块上；点也是同理，
+                判定按你站的那一格算（水平 3×3，上下 -2..+3）。
+            </span>
+        </div>
+    </section>
+
+    <div class="crossline">✚ ✦ ✚</div>
+
+    <section class="block">
+        <h2>About the point</h2>
+        <p class="h2-note">
+            点是用来治躲起来的
+            <small>这模式的重点是团战：把对面打散、打掉人。点只是当有人不跟你打的时候，一个能逼他出来的东西。</small>
+        </p>
+
+        <div class="grid two">
+            <div class="card">
+                <h3>点在哪</h3>
+                <p>每张图的点就是它的 spectator spawn（地图里的骷髅头标记），导图时自动读出来。上表的最后一列就是它。</p>
+            </div>
+            <div class="card">
+                <h3>点什么时候有用</h3>
+                <p>对面躲着不出来、或者想拖时间的时候：点上开始走秒，继续躲就等于白送。想赢还是要靠打。</p>
+            </div>
+            <div class="card">
+                <h3>每张图都有点</h3>
+                <p>主世界、下界、末地三种风格，选图菜单按这三类分三排；换图之后照这张表补一行就行。</p>
+            </div>
+            <div class="card">
+                <h3>规则细节</h3>
+                <p>7:00 锁点、首刀压到 3:00、2:30 抢点、Match End 2:30 —— 完整的三段规则在 <a href="../hct/koth/" style="color:var(--violet-deep);font-weight:600">KOTH 页面</a>。</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="pager">
+        <a href="../hct/">← 回 HCT</a>
+        <a href="../hct/koth/">KOTH 规则 →</a>
+    </div>
+
+    <footer class="site">
+        <span class="cross">✚ ✚ ✚</span>
+        kajus.cc · HCT · 地图与坐标
+    </footer>
+
+</div>
+</body>
+</html>

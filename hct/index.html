@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HCT · 夺点团队战 — Kajus.cc</title>
-    <meta name="description" content="Kajus.cc 的 HCT 玩法介绍：四个职业（Diamond / Bard / Archer / Rogue）、怎么进对局、KOTH 夺点规则。">
+    <title>HCT 玩法规则详解 — Kajus.cc</title>
+    <meta name="description" content="Kajus.cc 服务器的 HCT 玩法规则详解：四个职业（Diamond / Bard / Archer / Rogue）、怎么进对局、团战怎么打、什么时候才需要站点。">
     <link rel="stylesheet" href="assets/hct.css">
 </head>
 <body>
@@ -19,15 +19,16 @@
             <a href="archer/">Archer</a>
             <a href="rogue/">Rogue</a>
             <a href="koth/">KOTH</a>
+            <a href="../map/">地图</a>
         </nav>
     </div>
 
     <header class="hero">
         <span class="kicker">✚ HCT · HCF Teamfight</span>
-        <h1>四个人、一张图，<br>抢下<em>中间那个点</em></h1>
+        <h1>Kajus.cc 服务器的<br><em>HCT 玩法规则详解</em></h1>
         <p class="lede">
-            HCT 是 Kajus.cc 的 HCF 团队战。两队各拿一套职业，在一张 HCF 地图上对枪，
-            最后靠 KOTH 夺点决出胜负：谁先按住 2:30，谁就把这一局拿走。
+            HCT 是 Kajus.cc 的 HCF 团队战：两队各拿一套职业、满装进图，在 HCF 地图上用剑、药和背刺解决问题。
+            中路那个点不是目的——它是用来逼那些躲起来、拖时间的人出来打的。
         </p>
 
         <div class="jump">
@@ -36,6 +37,7 @@
             <a data-class="archer" href="archer/"><span class="dot"></span> Archer</a>
             <a data-class="rogue" href="rogue/"><span class="dot"></span> Rogue</a>
             <a class="is-koth" href="koth/"><span class="dot"></span> KOTH 规则</a>
+            <a href="../map/"><span class="dot"></span> 地图坐标</a>
         </div>
     </header>
 
@@ -44,8 +46,8 @@
     <section class="block">
         <h2>What is HCT</h2>
         <p class="h2-note">
-            一句话：HCF 装备 + 四个职业 + 一个必须去站的点
-            <small>2 个人就能开，最多 8 个人一起分两队打；没有跑图，没有刷装备，进图就是满装对枪。</small>
+            一句话：HCF 装备 + 四个职业，两支队伍真刀真枪打
+            <small>开一局最少 2 个人，人多就拆成两边打；没有跑图，没有刷装备，进图就是满装对枪。</small>
         </p>
 
         <div class="grid two">
@@ -57,19 +59,17 @@
                 </p>
             </div>
             <div class="card">
-                <h3>怎么赢</h3>
+                <h3>怎么算赢</h3>
                 <p>
-                    靠中间的 KOTH 点：点开放后先累计按住 2:30 的一队拿团队 buff，
-                    再让 <code>Match End</code> 倒数归零，对面全灭，比赛结束。
-                    纯枪法赢不了，点才是胜负手。
+                    把对面打掉。一局一条命，先没人的那方输；对面包起来躲、耗着不打的时候，
+                    才轮到点出场（见下）。团战打得好，点自己会站到你这边。
                 </p>
             </div>
             <div class="card">
-                <h3>地图</h3>
+                <h3>对面躲起来怎么办</h3>
                 <p>
-                    13 张 HCF 风格地图：主世界 8 张（mmc2026、spiral2026、YandereSim、lunar2019、dust2、goth、
-                    pvplounge2017、starcount），下界风格 3 张（nemit、road_hell、tiny），末地风格 2 张（end_clay、endblue）。
-                    选图菜单按维度分三排。
+                    点就是为这个准备的：有人不跟你打、想拖时间，点上就会开始走秒。
+                    继续躲，等于把这一局白送——要么出来打，要么输。
                 </p>
             </div>
             <div class="card">
@@ -179,7 +179,7 @@
         <h2 style="margin-top:0">正式 HCT：组队打</h2>
         <p class="h2-note" style="margin-bottom:16px">
             这才是真正的 HCT
-            <small>4 个人就是 2v2，8 个人就是 4v4，按 HCT 规则打完一整局。</small>
+            <small>分边、选职业、按 HCT 规则打完一整局。</small>
         </p>
         <ol class="steps">
             <li><code>/party create</code>（或者点火把）建队，然后 <code>/party invite &lt;玩家&gt;</code> 拉人，人数 2–8。</li>
@@ -230,30 +230,32 @@
     <div class="crossline">✚ ✦ ✚</div>
 
     <section class="block">
-        <h2>KOTH in one breath</h2>
+        <h2>When they hide</h2>
         <p class="h2-note">
-            开局七分钟锁点，之后才开始认真打
-            <small>详细规则在 <a href="koth/" style="color:var(--violet-deep)">KOTH 页面</a>。</small>
+            对面不出来的时候，点替你催
+            <small>这不是主线，主线是打人。它只在有人躲、有人拖的时候才有存在感——细节在 <a href="koth/" style="color:var(--violet-deep)">KOTH 页面</a>。</small>
         </p>
 
         <div class="timeline">
             <div class="phase" data-phase="0">
                 <div class="n">阶段 1<b>7:00</b></div>
                 <div>
-                    <h3>点锁着，先打人的</h3>
+                    <h3>点锁着，先打人</h3>
                     <p>
-                        板上写 <code>Koth Start: 7:00</code>，从开打第一秒往下走，点不能站。
-                        两队第一次交火会把它压到 <strong>3:00</strong>（已经低于 3:00 就不动）。
+                        板上写 <code>Koth Start: 7:00</code>，从开打第一秒往下走，这段时间点不能站。
+                        两队第一次交火会把它压到 <strong>3:00</strong>（已经低于 3:00 就不动）——
+                        早打早开点，这也是在催对面出来。
                     </p>
                 </div>
             </div>
             <div class="phase" data-phase="1">
                 <div class="n">阶段 2<b>2:30</b></div>
                 <div>
-                    <h3>开始抢点</h3>
+                    <h3>点开了，谁躲谁亏</h3>
                     <p>
                         点开放后，只有一队在点里才走秒，两队都在或者都没人就是冻结。
                         先累计到 <strong>2:30</strong> 的一队，全队拿再生 III（60 秒）+ 抗火（30 分钟）。
+                        对面躲着不动，这块秒数就是白送的。
                     </p>
                 </div>
             </div>
@@ -263,7 +265,7 @@
                     <h3>Match End</h3>
                     <p>
                         板子变成 <code>Match End: 2:30</code>。只有拿到 buff 的那队站上去才会倒数，
-                        对面站上去只能冻结。数到 0，对面全灭，比赛结束。
+                        对面站上去只能冻结。数到 0，对面全灭——躲到最后不是活下来，是被清掉。
                     </p>
                 </div>
             </div>
